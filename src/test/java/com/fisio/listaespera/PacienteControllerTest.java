@@ -1,6 +1,8 @@
 package com.fisio.listaespera;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -52,5 +54,20 @@ class PacienteControllerTest {
 
         mvc.perform(post("/api/pacientes").contentType(MediaType.APPLICATION_JSON).content(json))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void laListaNoIncluyeAQuienYaTieneCita() throws Exception {
+        Paciente esperando = new Paciente();
+        esperando.setNombre("Luis");
+        pacientes.save(esperando);
+        Paciente atendido = new Paciente();
+        atendido.setNombre("Ana");
+        atendido.setEnEspera(false);
+        pacientes.save(atendido);
+
+        mvc.perform(get("/api/pacientes"))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].nombre").value("Luis"));
     }
 }
