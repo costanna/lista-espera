@@ -1,0 +1,71 @@
+package com.fisio.listaespera;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class OfertaService {
+
+    private static final int HORAS_PARA_RESPONDER = 2;
+
+    private final HuecoRepository huecos;
+    private final PacienteRepository pacientes;
+    private final OfertaRepository ofertas;
+
+    public OfertaService(HuecoRepository huecos, PacienteRepository pacientes, OfertaRepository ofertas) {
+        this.huecos = huecos;
+        this.pacientes = pacientes;
+        this.ofertas = ofertas;
+    }
+
+    @Transactional
+    public void cancelarCita(Long huecoId) {
+        Hueco hueco = huecos.findById(huecoId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (hueco.getPaciente() == null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El hueco ya está libre");
+        }
+        if (hueco.getInicio().isBefore(Reloj.ahora())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La cita ya ha pasado");
+        }
+        hueco.setPaciente(null);
+        ofrecerAlSiguiente(hueco);
+    }
+
+    private void ofrecerAlSiguiente(Hueco hueco) {
+        LocalDateTime ahora = Reloj.ahora();
+        if (hueco.getInicio().isBefore(ahora)) {
+            return;
+        }
+
+        List<Paciente> enEspera = pacientes.findByEnEsperaTrueOrderByFechaAlta();
+        for (Paciente paciente : enEspera) {
+            if (!hueco.leVieneBien(paciente)) {
+                continue;
+            }
+            // Dos cancelaciones a la vez podrían dar dos ofertas al mismo paciente, y si las
+            // acepta a la vez tendría dos citas. Para evitarlo habría que bloquear también al paciente.
+            if (ofertas.existsByPacienteAndEstado(paciente, EstadoOferta.PENDIENTE)) {
+                continue;
+            }
+            if (ofertas.existsByHuecoAndPaciente(hueco, paciente)) {
+                continue;
+            }
+
+            LocalDateTime fechaLimite = ahora.plusHours(HORAS_PARA_RESPONDER);
+            if (fechaLimite.isAfter(hueco.getInicio())) {
+                fechaLimite = hueco.getInicio();
+            }
+            Oferta oferta = new Oferta();
+            oferta.setHueco(hueco);
+            oferta.setPaciente(paciente);
+            oferta.setFechaLimite(fechaLimite);
+            ofertas.save(oferta);
+            return;
+        }
+    }
+}
