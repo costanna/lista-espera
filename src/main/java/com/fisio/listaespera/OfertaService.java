@@ -24,7 +24,7 @@ public class OfertaService {
 
     @Transactional
     public void cancelarCita(Long huecoId) {
-        Hueco hueco = huecos.findById(huecoId)
+        Hueco hueco = huecos.buscarParaModificar(huecoId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         if (hueco.getPaciente() == null) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "El hueco ya está libre");
@@ -34,6 +34,35 @@ public class OfertaService {
         }
         hueco.setPaciente(null);
         ofrecerAlSiguiente(hueco);
+    }
+
+    @Transactional
+    public void aceptar(Long ofertaId) {
+        Oferta oferta = bloquearYBuscar(ofertaId);
+        comprobarQueSePuedeResponder(oferta);
+        Paciente paciente = oferta.getPaciente();
+        if (!paciente.isEnEspera()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El paciente ya tiene cita");
+        }
+        oferta.cambiarEstado(EstadoOferta.ACEPTADA);
+        oferta.getHueco().setPaciente(paciente);
+        paciente.setEnEspera(false);
+    }
+
+    // La oferta se lee después de bloquear el hueco, para no decidir con datos antiguos
+    private Oferta bloquearYBuscar(Long ofertaId) {
+        Long huecoId = ofertas.buscarHuecoId(ofertaId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        huecos.buscarParaModificar(huecoId);
+        return ofertas.findById(ofertaId).orElseThrow();
+    }
+
+    private void comprobarQueSePuedeResponder(Oferta oferta) {
+        boolean cerrada = oferta.getEstado() != EstadoOferta.PENDIENTE;
+        boolean fueraDePlazo = oferta.getFechaLimite().isBefore(Reloj.ahora());
+        if (cerrada || fueraDePlazo) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La oferta ya no está disponible");
+        }
     }
 
     private void ofrecerAlSiguiente(Hueco hueco) {

@@ -124,6 +124,31 @@ class OfertaServiceTest {
     }
 
     @Test
+    void alAceptarSeAsignaElHuecoYSaleDeLaLista() {
+        Paciente marta = paciente("Marta", 1, Franja.MANANA);
+        Hueco hueco = citaOcupada(manana());
+        servicio.cancelarCita(hueco.getId());
+
+        servicio.aceptar(ofertaPendiente().getId());
+
+        Hueco guardado = huecos.findById(hueco.getId()).orElseThrow();
+        assertEquals(marta.getId(), guardado.getPaciente().getId());
+        assertEquals(false, pacientes.findById(marta.getId()).orElseThrow().isEnEspera());
+    }
+
+    @Test
+    void noSeAceptaFueraDePlazo() {
+        paciente("Marta", 1, Franja.MANANA);
+        Hueco hueco = citaOcupada(manana());
+        servicio.cancelarCita(hueco.getId());
+        Oferta oferta = ofertaPendiente();
+        oferta.setFechaLimite(Reloj.ahora().minusMinutes(1));
+        ofertas.save(oferta);
+
+        assertThrows(ResponseStatusException.class, () -> servicio.aceptar(oferta.getId()));
+    }
+
+    @Test
     void noSeCancelaUnHuecoLibre() {
         Hueco hueco = citaOcupada(manana());
         servicio.cancelarCita(hueco.getId());
