@@ -149,6 +149,20 @@ class OfertaServiceTest {
     }
 
     @Test
+    void alRechazarPasaAlSiguienteYNoVuelveAlPrimero() {
+        paciente("Primero", 5, Franja.MANANA);
+        paciente("Segundo", 1, Franja.MANANA);
+        Hueco hueco = citaOcupada(manana());
+        servicio.cancelarCita(hueco.getId());
+
+        servicio.rechazar(ofertaPendiente().getId());
+        assertEquals("Segundo", ofertaPendiente().getPaciente().getNombre());
+
+        servicio.rechazar(ofertaPendiente().getId());
+        assertEquals(0, ofertas.findByEstado(EstadoOferta.PENDIENTE).size());
+    }
+
+    @Test
     void noSeCancelaUnHuecoLibre() {
         Hueco hueco = citaOcupada(manana());
         servicio.cancelarCita(hueco.getId());

@@ -49,6 +49,14 @@ public class OfertaService {
         paciente.setEnEspera(false);
     }
 
+    @Transactional
+    public void rechazar(Long ofertaId) {
+        Oferta oferta = bloquearYBuscar(ofertaId);
+        comprobarQueSePuedeResponder(oferta);
+        oferta.cambiarEstado(EstadoOferta.RECHAZADA);
+        ofrecerAlSiguiente(oferta.getHueco());
+    }
+
     // La oferta se lee después de bloquear el hueco, para no decidir con datos antiguos
     private Oferta bloquearYBuscar(Long ofertaId) {
         Long huecoId = ofertas.buscarHuecoId(ofertaId)

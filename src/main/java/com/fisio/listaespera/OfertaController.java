@@ -41,4 +41,16 @@ public class OfertaController {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
+    @PostMapping("/{id}/rechazar")
+    public void rechazar(@PathVariable Long id) {
+        try {
+            servicio.rechazar(id);
+        } catch (ResponseStatusException e) {
+            throw e;
+        } catch (Exception e) {
+            log.error("Error al rechazar una oferta", e);
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
 }
