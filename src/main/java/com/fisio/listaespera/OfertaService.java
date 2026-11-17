@@ -57,6 +57,20 @@ public class OfertaService {
         ofrecerAlSiguiente(oferta.getHueco());
     }
 
+    // Se llama al recibir peticiones: así no hace falta una tarea programada
+    @Transactional
+    public void caducarVencidas() {
+        List<Long> vencidas = ofertas.buscarVencidas(Reloj.ahora());
+        for (Long ofertaId : vencidas) {
+            Oferta oferta = bloquearYBuscar(ofertaId);
+            // Otra petición puede haberla cerrado mientras esperábamos el bloqueo
+            if (oferta.getEstado() == EstadoOferta.PENDIENTE) {
+                oferta.cambiarEstado(EstadoOferta.CADUCADA);
+                ofrecerAlSiguiente(oferta.getHueco());
+            }
+        }
+    }
+
     // La oferta se lee después de bloquear el hueco, para no decidir con datos antiguos
     private Oferta bloquearYBuscar(Long ofertaId) {
         Long huecoId = ofertas.buscarHuecoId(ofertaId)

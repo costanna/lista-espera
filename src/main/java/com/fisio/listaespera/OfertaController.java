@@ -27,12 +27,21 @@ public class OfertaController {
 
     @GetMapping
     public List<Oferta> pendientes() {
-        return ofertas.findByEstado(EstadoOferta.PENDIENTE);
+        try {
+            servicio.caducarVencidas();
+            return ofertas.findByEstado(EstadoOferta.PENDIENTE);
+        } catch (ResponseStatusException e) {
+            throw e;
+        } catch (Exception e) {
+            log.error("Error al listar", e);
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
     @PostMapping("/{id}/aceptar")
     public void aceptar(@PathVariable Long id) {
         try {
+            servicio.caducarVencidas();
             servicio.aceptar(id);
         } catch (ResponseStatusException e) {
             throw e;
@@ -45,6 +54,7 @@ public class OfertaController {
     @PostMapping("/{id}/rechazar")
     public void rechazar(@PathVariable Long id) {
         try {
+            servicio.caducarVencidas();
             servicio.rechazar(id);
         } catch (ResponseStatusException e) {
             throw e;

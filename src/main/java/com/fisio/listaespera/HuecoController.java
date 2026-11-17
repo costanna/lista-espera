@@ -27,12 +27,21 @@ public class HuecoController {
 
     @GetMapping
     public List<Hueco> todos() {
-        return huecos.findAllByOrderByInicio();
+        try {
+            servicio.caducarVencidas();
+            return huecos.findAllByOrderByInicio();
+        } catch (ResponseStatusException e) {
+            throw e;
+        } catch (Exception e) {
+            log.error("Error al listar", e);
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
     @PostMapping("/{id}/cancelar")
     public void cancelar(@PathVariable Long id) {
         try {
+            servicio.caducarVencidas();
             servicio.cancelarCita(id);
         } catch (ResponseStatusException e) {
             throw e;

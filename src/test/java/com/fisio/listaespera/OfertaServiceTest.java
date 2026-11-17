@@ -163,6 +163,22 @@ class OfertaServiceTest {
     }
 
     @Test
+    void siNoRespondeATiempoCaducaYPasaAlSiguiente() {
+        paciente("Primero", 5, Franja.MANANA);
+        paciente("Segundo", 1, Franja.MANANA);
+        Hueco hueco = citaOcupada(manana());
+        servicio.cancelarCita(hueco.getId());
+        Oferta primera = ofertaPendiente();
+        primera.setFechaLimite(Reloj.ahora().minusMinutes(1));
+        ofertas.save(primera);
+
+        servicio.caducarVencidas();
+
+        assertEquals(EstadoOferta.CADUCADA, ofertas.findById(primera.getId()).orElseThrow().getEstado());
+        assertEquals("Segundo", ofertaPendiente().getPaciente().getNombre());
+    }
+
+    @Test
     void noSeCancelaUnHuecoLibre() {
         Hueco hueco = citaOcupada(manana());
         servicio.cancelarCita(hueco.getId());
