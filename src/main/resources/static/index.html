@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lista de espera</title>
+    <link rel="icon" href="data:,">
+    <style>
+        body { font-family: sans-serif; max-width: 40rem; margin: 0 auto; padding: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        button { margin-left: 0.5rem; }
+        fieldset { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <h1>Lista de espera</h1>
+    <p id="mensaje" role="alert"></p>
+
+    <h2>Citas</h2>
+    <ul id="huecos"></ul>
+
+    <h2>Ofertas pendientes</h2>
+    <ul id="ofertas"></ul>
+
+    <h2>En espera</h2>
+    <ul id="pacientes"></ul>
+
+    <h2>Apuntar paciente</h2>
+    <form id="formulario">
+        <p><label>Nombre <input name="nombre" required></label></p>
+        <p><label>Teléfono <input name="telefono" required></label></p>
+        <fieldset>
+            <legend>Días</legend>
+            <label><input type="checkbox" name="dias" value="MONDAY"> Lunes</label>
+            <label><input type="checkbox" name="dias" value="TUESDAY"> Martes</label>
+            <label><input type="checkbox" name="dias" value="WEDNESDAY"> Miércoles</label>
+            <label><input type="checkbox" name="dias" value="THURSDAY"> Jueves</label>
+            <label><input type="checkbox" name="dias" value="FRIDAY"> Viernes</label>
+            <label><input type="checkbox" name="dias" value="SATURDAY"> Sábado</label>
+            <label><input type="checkbox" name="dias" value="SUNDAY"> Domingo</label>
+        </fieldset>
+        <fieldset>
+            <legend>Franjas</legend>
+            <label><input type="checkbox" name="franjas" value="MANANA"> Mañana</label>
+            <label><input type="checkbox" name="franjas" value="TARDE"> Tarde</label>
+        </fieldset>
+        <button type="submit">Apuntar</button>
+    </form>
+
+    <script src="app.js"></script>
+</body>
+</html>
