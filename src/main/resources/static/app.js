@@ -1,6 +1,40 @@
 const mensaje = document.querySelector('#mensaje');
 const formulario = document.querySelector('#formulario');
 
+const botonTema = document.querySelector('#tema');
+
+// color-scheme hace que el navegador pinte fondo, texto y controles en claro u oscuro
+const ponerTema = (tema) => {
+    document.documentElement.style.colorScheme = tema;
+    let icono = '🌙';
+    let etiqueta = 'Cambiar a modo oscuro';
+    if (tema === 'dark') {
+        icono = '☀️';
+        etiqueta = 'Cambiar a modo claro';
+    }
+    botonTema.textContent = icono;
+    botonTema.setAttribute('aria-label', etiqueta);
+};
+
+let temaActual = localStorage.getItem('tema');
+if (temaActual === null) {
+    temaActual = 'light';
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        temaActual = 'dark';
+    }
+}
+ponerTema(temaActual);
+
+botonTema.addEventListener('click', () => {
+    if (temaActual === 'dark') {
+        temaActual = 'light';
+    } else {
+        temaActual = 'dark';
+    }
+    localStorage.setItem('tema', temaActual);
+    ponerTema(temaActual);
+});
+
 const fecha = (texto) => {
     const opciones = { dateStyle: 'full', timeStyle: 'short' };
     return new Date(texto).toLocaleString('es-ES', opciones);
