@@ -1,7 +1,12 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.servicio;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.fisio.listaespera.modelo.Hueco;
+import com.fisio.listaespera.modelo.Oferta;
+import com.fisio.listaespera.repositorio.HuecoRepository;
+import com.fisio.listaespera.repositorio.OfertaRepository;
+import com.fisio.listaespera.repositorio.PacienteRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

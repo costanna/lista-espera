@@ -1,4 +1,4 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.modelo;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

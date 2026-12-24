@@ -1,5 +1,12 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.servicio;
 
+import com.fisio.listaespera.modelo.EstadoOferta;
+import com.fisio.listaespera.modelo.Hueco;
+import com.fisio.listaespera.modelo.Oferta;
+import com.fisio.listaespera.modelo.Paciente;
+import com.fisio.listaespera.repositorio.HuecoRepository;
+import com.fisio.listaespera.repositorio.OfertaRepository;
+import com.fisio.listaespera.repositorio.PacienteRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -95,15 +102,7 @@ public class OfertaService {
 
         List<Paciente> enEspera = pacientes.findByEnEsperaTrueOrderByFechaAlta();
         for (Paciente paciente : enEspera) {
-            if (!hueco.leVieneBien(paciente)) {
-                continue;
-            }
-            // Dos cancelaciones a la vez podrían dar dos ofertas al mismo paciente, y si las
-            // acepta a la vez tendría dos citas. Para evitarlo habría que bloquear también al paciente.
-            if (ofertas.existsByPacienteAndEstado(paciente, EstadoOferta.PENDIENTE)) {
-                continue;
-            }
-            if (ofertas.existsByHuecoAndPaciente(hueco, paciente)) {
+            if (!puedeRecibirOferta(paciente, hueco)) {
                 continue;
             }
 
@@ -118,5 +117,18 @@ public class OfertaService {
             ofertas.save(oferta);
             return;
         }
+    }
+
+    private boolean puedeRecibirOferta(Paciente paciente, Hueco hueco) {
+        if (!hueco.leVieneBien(paciente)) {
+            return false;
+        }
+        // Dos cancelaciones a la vez podrían dar dos ofertas al mismo paciente, y si las
+        // acepta a la vez tendría dos citas. Para evitarlo habría que bloquear también al paciente.
+        if (ofertas.existsByPacienteAndEstado(paciente, EstadoOferta.PENDIENTE)) {
+            return false;
+        }
+        boolean yaSeLeOfrecio = ofertas.existsByHuecoAndPaciente(hueco, paciente);
+        return !yaSeLeOfrecio;
     }
 }

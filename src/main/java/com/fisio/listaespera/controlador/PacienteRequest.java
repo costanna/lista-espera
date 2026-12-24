@@ -1,5 +1,6 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.controlador;
 
+import com.fisio.listaespera.modelo.Franja;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import java.time.DayOfWeek;

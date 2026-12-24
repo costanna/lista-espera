@@ -1,4 +1,4 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.servicio;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;

@@ -1,9 +1,17 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.servicio;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import com.fisio.listaespera.modelo.EstadoOferta;
+import com.fisio.listaespera.modelo.Franja;
+import com.fisio.listaespera.modelo.Hueco;
+import com.fisio.listaespera.modelo.Oferta;
+import com.fisio.listaespera.modelo.Paciente;
+import com.fisio.listaespera.repositorio.HuecoRepository;
+import com.fisio.listaespera.repositorio.OfertaRepository;
+import com.fisio.listaespera.repositorio.PacienteRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;

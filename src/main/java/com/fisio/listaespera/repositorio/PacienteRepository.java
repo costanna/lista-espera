@@ -1,5 +1,6 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.repositorio;
 
+import com.fisio.listaespera.modelo.Paciente;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 

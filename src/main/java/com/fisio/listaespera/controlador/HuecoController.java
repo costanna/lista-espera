@@ -1,5 +1,8 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.controlador;
 
+import com.fisio.listaespera.modelo.Hueco;
+import com.fisio.listaespera.repositorio.HuecoRepository;
+import com.fisio.listaespera.servicio.OfertaService;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,24 +15,24 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@RequestMapping("/api/ofertas")
-public class OfertaController {
+@RequestMapping("/api/huecos")
+public class HuecoController {
 
-    private static final Logger log = LoggerFactory.getLogger(OfertaController.class);
+    private static final Logger log = LoggerFactory.getLogger(HuecoController.class);
 
-    private final OfertaRepository ofertas;
+    private final HuecoRepository huecos;
     private final OfertaService servicio;
 
-    public OfertaController(OfertaRepository ofertas, OfertaService servicio) {
-        this.ofertas = ofertas;
+    public HuecoController(HuecoRepository huecos, OfertaService servicio) {
+        this.huecos = huecos;
         this.servicio = servicio;
     }
 
     @GetMapping
-    public List<Oferta> pendientes() {
+    public List<Hueco> todos() {
         try {
             servicio.caducarVencidas();
-            return ofertas.findByEstado(EstadoOferta.PENDIENTE);
+            return huecos.findAllByOrderByInicio();
         } catch (ResponseStatusException e) {
             throw e;
         } catch (Exception e) {
@@ -38,28 +41,15 @@ public class OfertaController {
         }
     }
 
-    @PostMapping("/{id}/aceptar")
-    public void aceptar(@PathVariable Long id) {
+    @PostMapping("/{id}/cancelar")
+    public void cancelar(@PathVariable Long id) {
         try {
             servicio.caducarVencidas();
-            servicio.aceptar(id);
+            servicio.cancelarCita(id);
         } catch (ResponseStatusException e) {
             throw e;
         } catch (Exception e) {
-            log.error("Error al aceptar una oferta", e);
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
-
-    @PostMapping("/{id}/rechazar")
-    public void rechazar(@PathVariable Long id) {
-        try {
-            servicio.caducarVencidas();
-            servicio.rechazar(id);
-        } catch (ResponseStatusException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("Error al rechazar una oferta", e);
+            log.error("Error al cancelar una cita", e);
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }

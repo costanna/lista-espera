@@ -1,10 +1,14 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.controlador;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.fisio.listaespera.modelo.Paciente;
+import com.fisio.listaespera.repositorio.HuecoRepository;
+import com.fisio.listaespera.repositorio.OfertaRepository;
+import com.fisio.listaespera.repositorio.PacienteRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

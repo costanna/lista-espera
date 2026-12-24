@@ -94,45 +94,55 @@ const vaciar = (lista) => {
     document.querySelector(lista).textContent = '';
 };
 
+const pintarHuecos = (huecos) => {
+    vaciar('#huecos');
+    let diaAnterior = '';
+    for (const hueco of huecos) {
+        const diaHueco = dia(hueco.inicio);
+        if (diaHueco !== diaAnterior) {
+            const cabecera = crearFila('#huecos', diaHueco);
+            cabecera.className = 'dia';
+            diaAnterior = diaHueco;
+        }
+
+        const fila = crearFila('#huecos', '');
+        anadirTexto(fila, 'hora', hora(hueco.inicio));
+        if (hueco.paciente === null) {
+            anadirTexto(fila, 'libre', 'Libre');
+        } else {
+            anadirTexto(fila, 'nombre', hueco.paciente.nombre);
+            fila.appendChild(crearBoton('Cancelar cita', '/api/huecos/' + hueco.id + '/cancelar'));
+        }
+    }
+};
+
+const pintarOfertas = (ofertas) => {
+    vaciar('#ofertas');
+    for (const oferta of ofertas) {
+        const texto = oferta.paciente.nombre + ', para el ' + fecha(oferta.hueco.inicio);
+        const fila = crearFila('#ofertas', texto);
+        anadirTexto(fila, 'limite', 'Responder antes del ' + fecha(oferta.fechaLimite));
+        fila.appendChild(crearBoton('Aceptar', '/api/ofertas/' + oferta.id + '/aceptar'));
+        fila.appendChild(crearBoton('Rechazar', '/api/ofertas/' + oferta.id + '/rechazar'));
+    }
+};
+
+const pintarPacientes = (pacientes) => {
+    vaciar('#pacientes');
+    for (const paciente of pacientes) {
+        crearFila('#pacientes', paciente.nombre + ' (' + paciente.telefono + ')');
+    }
+};
+
 const cargar = async () => {
     try {
         const huecos = await pedir('/api/huecos');
         const ofertas = await pedir('/api/ofertas');
         const pacientes = await pedir('/api/pacientes');
 
-        vaciar('#huecos');
-        let diaAnterior = '';
-        for (const hueco of huecos) {
-            const diaHueco = dia(hueco.inicio);
-            if (diaHueco !== diaAnterior) {
-                const cabecera = crearFila('#huecos', diaHueco);
-                cabecera.className = 'dia';
-                diaAnterior = diaHueco;
-            }
-
-            const fila = crearFila('#huecos', '');
-            anadirTexto(fila, 'hora', hora(hueco.inicio));
-            if (hueco.paciente === null) {
-                anadirTexto(fila, 'libre', 'Libre');
-            } else {
-                anadirTexto(fila, 'nombre', hueco.paciente.nombre);
-                fila.appendChild(crearBoton('Cancelar cita', '/api/huecos/' + hueco.id + '/cancelar'));
-            }
-        }
-
-        vaciar('#ofertas');
-        for (const oferta of ofertas) {
-            const texto = oferta.paciente.nombre + ', para el ' + fecha(oferta.hueco.inicio);
-            const fila = crearFila('#ofertas', texto);
-            anadirTexto(fila, 'limite', 'Responder antes del ' + fecha(oferta.fechaLimite));
-            fila.appendChild(crearBoton('Aceptar', '/api/ofertas/' + oferta.id + '/aceptar'));
-            fila.appendChild(crearBoton('Rechazar', '/api/ofertas/' + oferta.id + '/rechazar'));
-        }
-
-        vaciar('#pacientes');
-        for (const paciente of pacientes) {
-            crearFila('#pacientes', paciente.nombre + ' (' + paciente.telefono + ')');
-        }
+        pintarHuecos(huecos);
+        pintarOfertas(ofertas);
+        pintarPacientes(pacientes);
     } catch (error) {
         mensaje.textContent = 'No se han podido cargar los datos. Recarga la página.';
     }

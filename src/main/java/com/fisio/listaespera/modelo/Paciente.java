@@ -1,4 +1,4 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.modelo;
 
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;

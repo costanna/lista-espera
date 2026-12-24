@@ -1,5 +1,6 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.repositorio;
 
+import com.fisio.listaespera.modelo.Hueco;
 import jakarta.persistence.LockModeType;
 import java.time.LocalDateTime;
 import java.util.List;

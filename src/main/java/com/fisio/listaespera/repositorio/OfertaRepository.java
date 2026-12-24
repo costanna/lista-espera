@@ -1,5 +1,9 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.repositorio;
 
+import com.fisio.listaespera.modelo.EstadoOferta;
+import com.fisio.listaespera.modelo.Hueco;
+import com.fisio.listaespera.modelo.Oferta;
+import com.fisio.listaespera.modelo.Paciente;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;

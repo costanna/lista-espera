@@ -1,4 +1,4 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.modelo;
 
 public enum Franja {
     MANANA,

@@ -1,5 +1,11 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.servicio;
 
+import com.fisio.listaespera.modelo.Franja;
+import com.fisio.listaespera.modelo.Hueco;
+import com.fisio.listaespera.modelo.Paciente;
+import com.fisio.listaespera.repositorio.HuecoRepository;
+import com.fisio.listaespera.repositorio.OfertaRepository;
+import com.fisio.listaespera.repositorio.PacienteRepository;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.util.HashSet;

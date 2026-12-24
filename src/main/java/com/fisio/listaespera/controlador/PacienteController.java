@@ -1,5 +1,8 @@
-package com.fisio.listaespera;
+package com.fisio.listaespera.controlador;
 
+import com.fisio.listaespera.modelo.Paciente;
+import com.fisio.listaespera.repositorio.PacienteRepository;
+import com.fisio.listaespera.servicio.Reloj;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.slf4j.Logger;
