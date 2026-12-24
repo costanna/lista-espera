@@ -14,6 +14,8 @@ public interface OfertaRepository extends JpaRepository<Oferta, Long> {
 
     List<Oferta> findByEstado(EstadoOferta estado);
 
+    List<Oferta> findByEstadoNotOrderByIdDesc(EstadoOferta estado);
+
     @Query("select o.hueco.id from Oferta o where o.id = :id")
     Optional<Long> buscarHuecoId(Long id);
 

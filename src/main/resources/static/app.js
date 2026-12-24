@@ -150,15 +150,33 @@ const pintarPacientes = (pacientes) => {
     ponerTotal('#total-pacientes', pacientes.length);
 };
 
+const nombresEstado = {
+    ACEPTADA: 'Aceptada',
+    RECHAZADA: 'Rechazada',
+    CADUCADA: 'Caducada'
+};
+
+const pintarHistorial = (ofertas) => {
+    vaciar('#historial');
+    const lista = document.querySelector('#historial');
+    for (const oferta of ofertas) {
+        const fila = anadir(lista, 'li', '', '');
+        anadir(fila, 'strong', oferta.paciente.nombre + ': ' + nombresEstado[oferta.estado], '');
+        anadir(fila, 'span', 'Cita del ' + fecha(oferta.hueco.inicio), 'detalle');
+    }
+};
+
 const cargar = async () => {
     try {
         const huecos = await pedir('/api/huecos');
         const ofertas = await pedir('/api/ofertas');
         const pacientes = await pedir('/api/pacientes');
+        const historial = await pedir('/api/ofertas/historial');
 
         pintarHuecos(huecos);
         pintarOfertas(ofertas);
         pintarPacientes(pacientes);
+        pintarHistorial(historial);
     } catch (error) {
         mensaje.textContent = 'No se han podido cargar los datos. Recarga la página.';
     }

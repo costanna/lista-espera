@@ -42,6 +42,19 @@ public class OfertaController {
         }
     }
 
+    @GetMapping("/historial")
+    public List<Oferta> historial() {
+        try {
+            servicio.caducarVencidas();
+            return ofertas.findByEstadoNotOrderByIdDesc(EstadoOferta.PENDIENTE);
+        } catch (ResponseStatusException e) {
+            throw e;
+        } catch (Exception e) {
+            log.error("Error al listar el historial", e);
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
     @PostMapping("/{id}/aceptar")
     public void aceptar(@PathVariable Long id) {
         try {

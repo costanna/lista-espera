@@ -232,6 +232,10 @@ li span {
     display: block;
 }
 
+#historial:empty::after {
+    content: "Todavía no hay ofertas cerradas.";
+}
+
 .detalle {
     font-size: 0.85rem;
     color: var(--tenue);
