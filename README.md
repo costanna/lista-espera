@@ -1,19 +1,28 @@
-# Lista de espera de fisioterapia
+# Physiotherapy waiting list
 
-Cuando alguien cancela una cita, la clínica ofrece el hueco al paciente que más tiempo lleva esperando y al que le viene bien ese día y esa franja. Las reglas completas están en [docs/spec.md](docs/spec.md).
+[Español](README.es.md)
 
-Java 21, Spring Boot 4 y PostgreSQL.
+When someone cancels an appointment, the clinic offers the slot to the patient who has been waiting longest and can make that day and time. The full rules are in [docs/spec.md](docs/spec.md) (in Spanish, like the code and the screen).
 
-## Arrancar
+Java 21, Spring Boot 4 and PostgreSQL. The screen is plain HTML, CSS and JavaScript.
 
-Hace falta Java 21 y Docker.
+## How it works
+
+1. A patient joins the list with the days and times that suit them (morning, before 14:00, or afternoon).
+2. When an appointment is cancelled, the longest-waiting patient who fits gets an offer.
+3. They have 2 hours to answer, never past the appointment time. If they decline or don't answer, the offer goes to the next patient.
+4. A slot is never given to two people.
+
+## Running it
+
+You need Java 21 and Docker.
 
 ```
 docker compose up -d
 ./mvnw spring-boot:run
 ```
 
-Abre http://localhost:8085. Si no quedan citas futuras, al arrancar se borra todo y se crean datos de ejemplo: pulsa «Cancelar cita» y luego acepta o rechaza la oferta.
+Open http://localhost:8085. With `APP_DEMO=true`, if there are no future appointments at startup, everything is deleted and sample data is created. Press «Cancelar cita» (cancel appointment), then accept or decline the offer.
 
 ## Tests
 
@@ -21,19 +30,21 @@ Abre http://localhost:8085. Si no quedan citas futuras, al arrancar se borra tod
 ./mvnw test
 ```
 
-Usan la base de datos `listaespera_test` del mismo contenedor. Cada vez que se ejecutan la vacían.
+They use the `listaespera_test` database in the same container and empty it on every run. GitHub Actions runs them on each push to `main`.
 
-## Decisiones
+## Decisions
 
-- [Bloqueo pesimista sobre el hueco](docs/adr/0001-bloqueo-pesimista.md)
-- [Caducidad sin tareas programadas](docs/adr/0002-caducidad-sin-tareas.md)
+Both are written in Spanish.
 
-## Límites conocidos
+- [Pessimistic lock on the slot](docs/adr/0001-bloqueo-pesimista.md): two requests for the same slot can't both act. The concurrency tests fail without the lock.
+- [Expiry without scheduled jobs](docs/adr/0002-caducidad-sin-tareas.md): expired offers are closed when a request comes in, so the server and database can sleep.
 
-- No hay usuarios ni contraseñas: cualquiera puede aceptar una oferta o ver los teléfonos. No sirve para datos reales.
-- Si dos huecos se cancelan exactamente a la vez, un paciente podría recibir dos ofertas, y si las acepta a la vez se quedaría con las dos citas.
-- Si al cancelar no hay nadie compatible, el hueco queda libre aunque después se apunte alguien que encaje.
+## Known limits
 
-## Qué haría después
+- There are no users or passwords: anyone can accept an offer or see phone numbers. It isn't fit for real data.
+- If two slots are cancelled at exactly the same moment, a patient could get two offers, and by accepting both at once would keep both appointments.
+- If nobody fits when an appointment is cancelled, the slot stays free even if a suitable patient joins later.
 
-Avisar al paciente por correo o SMS, ofrecer los huecos libres a quien se apunta más tarde y añadir usuarios para la recepción.
+## What I would do next
+
+Notify patients by email or SMS, offer free slots to people who join later and add accounts for the front desk.
