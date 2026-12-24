@@ -6,6 +6,12 @@ Cuando alguien cancela una cita, la clínica ofrece el hueco al paciente que má
 
 Java 21, Spring Boot 4 y PostgreSQL. La pantalla es HTML, CSS y JavaScript sin librerías.
 
+## Capturas
+
+![Escritorio, modo claro](docs/capturas/escritorio.png)
+
+<img src="docs/capturas/movil-oscuro.png" alt="Móvil, modo oscuro" width="300">
+
 ## Cómo funciona
 
 1. Un paciente se apunta con los días y franjas que le vienen bien (mañana, antes de las 14:00, o tarde).

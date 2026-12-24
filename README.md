@@ -6,6 +6,12 @@ When someone cancels an appointment, the clinic offers the slot to the patient w
 
 Java 21, Spring Boot 4 and PostgreSQL. The screen is plain HTML, CSS and JavaScript.
 
+## Screenshots
+
+![Desktop, light mode](docs/capturas/escritorio.png)
+
+<img src="docs/capturas/movil-oscuro.png" alt="Mobile, dark mode" width="300">
+
 ## How it works
 
 1. A patient joins the list with the days and times that suit them (morning, before 14:00, or afternoon).
