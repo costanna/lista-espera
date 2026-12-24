@@ -19,17 +19,25 @@ public class DatosDemo implements CommandLineRunner {
     private final PacienteRepository pacientes;
     private final HuecoRepository huecos;
 
-    public DatosDemo(PacienteRepository pacientes, HuecoRepository huecos) {
+    private final OfertaRepository ofertas;
+
+    public DatosDemo(PacienteRepository pacientes, HuecoRepository huecos, OfertaRepository ofertas) {
         this.pacientes = pacientes;
         this.huecos = huecos;
+        this.ofertas = ofertas;
     }
 
     @Override
     public void run(String... args) {
         try {
-            if (huecos.count() > 0) {
+            if (huecos.existsByInicioAfter(Reloj.ahora())) {
                 return;
             }
+            // Sin citas futuras la demo no deja cancelar nada: se empieza de cero.
+            // El orden importa: las ofertas apuntan a los huecos y estos a los pacientes
+            ofertas.deleteAll();
+            huecos.deleteAll();
+            pacientes.deleteAll();
             crearEnEspera("Marta Ruiz", "600000001", 3);
             crearEnEspera("Luis Soler", "600000002", 2);
             crearEnEspera("Nuria Vidal", "600000003", 1);

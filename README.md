@@ -13,7 +13,7 @@ docker compose up -d
 ./mvnw spring-boot:run
 ```
 
-Abre http://localhost:8085. Con la base de datos vacía se crean datos de ejemplo: pulsa «Cancelar cita» y luego acepta o rechaza la oferta.
+Abre http://localhost:8085. Si no quedan citas futuras, al arrancar se borra todo y se crean datos de ejemplo: pulsa «Cancelar cita» y luego acepta o rechaza la oferta.
 
 ## Tests
 
