@@ -1,159 +1,84 @@
-/* Agenda de papel: tinta azul sobre papel, y rojo solo para lo urgente */
 :root {
     color-scheme: light;
-    --papel: #f4efe3;
-    --hoja: #fbf8f0;
-    --tinta: #1f2f4d;
-    --tenue: #66707f;
-    --raya: #c9c0aa;
-    --rojo: #a8321f;
+    --fondo: #f3f6f8;
+    --bloque: #ffffff;
+    --texto: #1c2b36;
+    --tenue: #5b6b77;
+    --borde: #d8e0e6;
+    --azul: #0b5c99;
+    --boton: #0b5c99;
+    --verde: #0f766e;
+    --rojo: #b42318;
 }
 
 :root[data-tema="dark"] {
     color-scheme: dark;
-    --papel: #1a1d22;
-    --hoja: #22262d;
-    --tinta: #dfdacb;
-    --tenue: #9a9c9e;
-    --raya: #41454c;
-    --rojo: #e0806c;
+    --fondo: #111a22;
+    --bloque: #18242e;
+    --texto: #e3ebf1;
+    --tenue: #98a9b6;
+    --borde: #2c3c49;
+    --azul: #6cb6ec;
+    --boton: #0b5c99;
+    --verde: #4fc3b5;
+    --rojo: #f0928a;
 }
 
 body {
-    background: var(--papel);
-    color: var(--tinta);
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
     font-family: "Segoe UI", system-ui, sans-serif;
     line-height: 1.5;
-    max-width: 44rem;
-    margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
 }
 
-h1, h2, .dia {
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+.contenedor {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1rem;
 }
 
 header {
+    background: var(--boton);
+    color: #ffffff;
+}
+
+.barra {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    border-bottom: 3px double var(--tinta);
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.cruz {
+    width: 2rem;
+    height: 2rem;
+    fill: currentColor;
+}
+
+.marca {
+    flex: 1;
+}
+
+h1, .marca p {
+    margin: 0;
 }
 
 h1 {
-    margin: 0;
-    font-size: 2rem;
-}
-
-h2 {
-    margin: 2.5rem 0 0;
     font-size: 1.25rem;
-    border-bottom: 1px solid var(--tinta);
 }
 
-.subtitulo {
-    margin: 0 0 0.75rem;
-    color: var(--tenue);
-    font-style: italic;
-}
-
-.aviso {
-    border-left: 4px solid var(--rojo);
-    padding-left: 0.75rem;
-    font-size: 0.9rem;
-}
-
-#mensaje {
-    color: var(--rojo);
-    font-weight: 600;
-}
-
-ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    min-height: 2.75rem;
-    border-bottom: 1px solid var(--raya);
-}
-
-li.dia {
-    align-items: flex-end;
-    font-style: italic;
-    color: var(--tenue);
-}
-
-li.dia::first-letter {
-    text-transform: uppercase;
-}
-
-/* La hora va en el margen, separada por la línea roja de los cuadernos */
-.hora {
-    width: 3.5rem;
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    border-right: 2px solid var(--rojo);
-    font-variant-numeric: tabular-nums;
-}
-
-.libre {
-    color: var(--tenue);
-    font-style: italic;
-}
-
-li button {
-    margin-left: auto;
-}
-
-li button + button {
-    margin-left: 0;
-}
-
-#ofertas li {
-    position: relative;
-    background: var(--hoja);
-    border: 1px solid var(--raya);
-    box-shadow: 3px 3px 0 var(--raya);
-    padding: 1rem;
-    margin-top: 1rem;
-}
-
-/* La grapa de la nota */
-#ofertas li::before {
-    content: "";
-    position: absolute;
-    top: -3px;
-    left: 1.5rem;
-    width: 2rem;
-    height: 5px;
-    background: var(--tenue);
-}
-
-button {
-    font: inherit;
-    font-size: 0.9rem;
-    color: var(--tinta);
-    background: transparent;
-    border: 1px solid var(--tinta);
-    padding: 0.2rem 0.75rem;
-    cursor: pointer;
-}
-
-button:hover {
-    color: var(--papel);
-    background: var(--tinta);
+.marca p {
+    font-size: 0.85rem;
 }
 
 #tema {
+    background: transparent;
     border: none;
+    color: #ffffff;
     padding: 0.5rem;
+    cursor: pointer;
 }
 
 #tema svg {
@@ -173,16 +98,202 @@ button:hover {
     display: block;
 }
 
-input {
-    font: inherit;
-    color: var(--tinta);
-    accent-color: var(--tinta);
+.aviso {
+    font-size: 0.85rem;
+    color: var(--tenue);
 }
 
-input[name="nombre"], input[name="telefono"] {
+#mensaje {
+    color: var(--rojo);
+    font-weight: 600;
+}
+
+.resumen, section {
+    background: var(--bloque);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+}
+
+.resumen {
+    display: flex;
+    margin: 0 0 1rem;
+}
+
+.resumen div {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border-left: 1px solid var(--borde);
+}
+
+.resumen div:first-child {
+    border-left: none;
+}
+
+dt {
+    font-size: 0.8rem;
+    color: var(--tenue);
+}
+
+dd {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--azul);
+}
+
+.columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+section {
+    margin-bottom: 1rem;
+}
+
+h2 {
+    margin: 0;
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.6rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+}
+
+th:first-child, td:first-child {
+    padding-left: 1rem;
+}
+
+th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--tenue);
+}
+
+td:last-child {
+    text-align: right;
+    padding-right: 1rem;
+}
+
+.dia td {
+    background: var(--fondo);
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.dia td::first-letter {
+    text-transform: uppercase;
+}
+
+.estado {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--azul);
+}
+
+.estado.libre {
+    color: var(--verde);
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+ul:empty::after {
+    content: "No hay nada pendiente.";
+    display: block;
+    padding: 0.6rem 1rem;
+    color: var(--tenue);
+}
+
+li span {
+    display: block;
+}
+
+.detalle {
+    font-size: 0.85rem;
+    color: var(--tenue);
+}
+
+.limite {
+    font-size: 0.85rem;
+    color: var(--rojo);
+}
+
+button {
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+li button, td button, .principal {
+    border: 1px solid var(--boton);
+    border-radius: 4px;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+}
+
+td button, li button {
     background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--tinta);
+    color: var(--azul);
+}
+
+.principal, li button.principal {
+    background: var(--boton);
+    color: #ffffff;
+}
+
+li button {
+    margin: 0.5rem 0.5rem 0 0;
+}
+
+form {
+    padding: 1rem;
+}
+
+.campos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.campos label {
+    flex: 1;
+    font-size: 0.85rem;
+}
+
+.campos input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+    padding: 0.4rem;
+    background: var(--bloque);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
 }
 
 fieldset {
@@ -196,8 +307,33 @@ fieldset label {
     margin-right: 1rem;
 }
 
-.limite {
-    width: 100%;
-    color: var(--rojo);
-    font-weight: 600;
+input[type="checkbox"] {
+    accent-color: var(--boton);
+}
+
+.oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 48rem) {
+    .columnas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* En el móvil las ofertas van antes, porque tienen plazo */
+    .columnas > div:last-child {
+        order: -1;
+    }
+
+    th, td {
+        font-size: 0.85rem;
+    }
+
+    th:nth-child(3), td:nth-child(3):not(:only-child) {
+        display: none;
+    }
 }

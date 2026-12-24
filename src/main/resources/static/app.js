@@ -76,62 +76,78 @@ const crearBoton = (texto, url) => {
     return boton;
 };
 
-const crearFila = (lista, texto) => {
-    const fila = document.createElement('li');
-    fila.textContent = texto;
-    document.querySelector(lista).appendChild(fila);
-    return fila;
+const anadir = (padre, etiqueta, texto, clase) => {
+    const elemento = document.createElement(etiqueta);
+    elemento.textContent = texto;
+    elemento.className = clase;
+    padre.appendChild(elemento);
+    return elemento;
 };
 
-const anadirTexto = (fila, clase, texto) => {
-    const trozo = document.createElement('span');
-    trozo.className = clase;
-    trozo.textContent = texto;
-    fila.appendChild(trozo);
+const vaciar = (selector) => {
+    document.querySelector(selector).textContent = '';
 };
 
-const vaciar = (lista) => {
-    document.querySelector(lista).textContent = '';
+const ponerTotal = (selector, total) => {
+    document.querySelector(selector).textContent = total;
 };
 
 const pintarHuecos = (huecos) => {
     vaciar('#huecos');
+    const tabla = document.querySelector('#huecos');
     let diaAnterior = '';
+    let libres = 0;
     for (const hueco of huecos) {
         const diaHueco = dia(hueco.inicio);
         if (diaHueco !== diaAnterior) {
-            const cabecera = crearFila('#huecos', diaHueco);
-            cabecera.className = 'dia';
+            const cabecera = anadir(tabla, 'tr', '', 'dia');
+            const celda = anadir(cabecera, 'td', diaHueco, '');
+            celda.colSpan = 4;
             diaAnterior = diaHueco;
         }
 
-        const fila = crearFila('#huecos', '');
-        anadirTexto(fila, 'hora', hora(hueco.inicio));
+        const fila = anadir(tabla, 'tr', '', '');
+        anadir(fila, 'td', hora(hueco.inicio), '');
         if (hueco.paciente === null) {
-            anadirTexto(fila, 'libre', 'Libre');
+            libres++;
+            anadir(fila, 'td', 'Sin asignar', 'detalle');
+            anadir(fila, 'td', 'Libre', 'estado libre');
+            anadir(fila, 'td', '', '');
         } else {
-            anadirTexto(fila, 'nombre', hueco.paciente.nombre);
-            fila.appendChild(crearBoton('Cancelar cita', '/api/huecos/' + hueco.id + '/cancelar'));
+            anadir(fila, 'td', hueco.paciente.nombre, '');
+            anadir(fila, 'td', 'Reservada', 'estado');
+            const celda = anadir(fila, 'td', '', '');
+            celda.appendChild(crearBoton('Cancelar cita', '/api/huecos/' + hueco.id + '/cancelar'));
         }
     }
+    ponerTotal('#total-libres', libres);
 };
 
 const pintarOfertas = (ofertas) => {
     vaciar('#ofertas');
+    const lista = document.querySelector('#ofertas');
     for (const oferta of ofertas) {
-        const texto = oferta.paciente.nombre + ', para el ' + fecha(oferta.hueco.inicio);
-        const fila = crearFila('#ofertas', texto);
-        anadirTexto(fila, 'limite', 'Responder antes del ' + fecha(oferta.fechaLimite));
-        fila.appendChild(crearBoton('Aceptar', '/api/ofertas/' + oferta.id + '/aceptar'));
+        const fila = anadir(lista, 'li', '', '');
+        anadir(fila, 'strong', oferta.paciente.nombre, '');
+        anadir(fila, 'span', 'Cita del ' + fecha(oferta.hueco.inicio), 'detalle');
+        anadir(fila, 'span', 'Responder antes del ' + fecha(oferta.fechaLimite), 'limite');
+        const aceptar = crearBoton('Aceptar', '/api/ofertas/' + oferta.id + '/aceptar');
+        aceptar.className = 'principal';
+        fila.appendChild(aceptar);
         fila.appendChild(crearBoton('Rechazar', '/api/ofertas/' + oferta.id + '/rechazar'));
     }
+    ponerTotal('#total-ofertas', ofertas.length);
 };
 
 const pintarPacientes = (pacientes) => {
     vaciar('#pacientes');
+    const lista = document.querySelector('#pacientes');
     for (const paciente of pacientes) {
-        crearFila('#pacientes', paciente.nombre + ' (' + paciente.telefono + ')');
+        const fila = anadir(lista, 'li', '', '');
+        anadir(fila, 'strong', paciente.nombre, '');
+        anadir(fila, 'span', paciente.telefono, 'detalle');
     }
+    ponerTotal('#total-pacientes', pacientes.length);
 };
 
 const cargar = async () => {

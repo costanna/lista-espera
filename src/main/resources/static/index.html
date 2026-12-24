@@ -3,59 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Lista de espera</title>
+    <title>Lista de espera · Clínica de Fisioterapia</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
     <header>
-        <div>
-            <h1>Lista de espera</h1>
-            <p class="subtitulo">Agenda de la recepción de fisioterapia</p>
+        <div class="contenedor barra">
+            <svg class="cruz" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>
+            </svg>
+            <div class="marca">
+                <h1>Clínica de Fisioterapia</h1>
+                <p>Lista de espera</p>
+            </div>
+            <button type="button" id="tema">
+                <svg class="luna" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+                </svg>
+                <svg class="sol" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+                </svg>
+            </button>
         </div>
-        <button type="button" id="tema">
-            <svg class="luna" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
-            </svg>
-            <svg class="sol" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
-            </svg>
-        </button>
     </header>
-    <p class="aviso">Esto es una demo pública: no escribas nombres ni teléfonos reales.</p>
-    <p id="mensaje" role="alert"></p>
 
-    <h2>Citas</h2>
-    <ul id="huecos"></ul>
+    <main class="contenedor">
+        <p class="aviso">Esto es una demo pública: no escribas nombres ni teléfonos reales.</p>
+        <p id="mensaje" role="alert"></p>
 
-    <h2>Ofertas pendientes</h2>
-    <ul id="ofertas"></ul>
+        <dl class="resumen">
+            <div>
+                <dt>Citas libres</dt>
+                <dd id="total-libres">0</dd>
+            </div>
+            <div>
+                <dt>Ofertas pendientes</dt>
+                <dd id="total-ofertas">0</dd>
+            </div>
+            <div>
+                <dt>Pacientes en espera</dt>
+                <dd id="total-pacientes">0</dd>
+            </div>
+        </dl>
 
-    <h2>En espera</h2>
-    <ul id="pacientes"></ul>
+        <div class="columnas">
+            <div>
+                <section>
+                    <h2>Citas</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hora</th>
+                                <th>Paciente</th>
+                                <th>Estado</th>
+                                <th><span class="oculto">Acción</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="huecos"></tbody>
+                    </table>
+                </section>
 
-    <h2>Apuntar paciente</h2>
-    <form id="formulario">
-        <p><label>Nombre <input name="nombre" required></label></p>
-        <p><label>Teléfono <input name="telefono" required></label></p>
-        <fieldset>
-            <legend>Días</legend>
-            <label><input type="checkbox" name="dias" value="MONDAY"> Lunes</label>
-            <label><input type="checkbox" name="dias" value="TUESDAY"> Martes</label>
-            <label><input type="checkbox" name="dias" value="WEDNESDAY"> Miércoles</label>
-            <label><input type="checkbox" name="dias" value="THURSDAY"> Jueves</label>
-            <label><input type="checkbox" name="dias" value="FRIDAY"> Viernes</label>
-            <label><input type="checkbox" name="dias" value="SATURDAY"> Sábado</label>
-            <label><input type="checkbox" name="dias" value="SUNDAY"> Domingo</label>
-        </fieldset>
-        <fieldset>
-            <legend>Franjas</legend>
-            <label><input type="checkbox" name="franjas" value="MANANA"> Mañana</label>
-            <label><input type="checkbox" name="franjas" value="TARDE"> Tarde</label>
-        </fieldset>
-        <button type="submit">Apuntar</button>
-    </form>
+                <section>
+                    <h2>Apuntar paciente</h2>
+                    <form id="formulario">
+                        <div class="campos">
+                            <label>Nombre <input name="nombre" required></label>
+                            <label>Teléfono <input name="telefono" type="tel" required></label>
+                        </div>
+                        <fieldset>
+                            <legend>Días</legend>
+                            <label><input type="checkbox" name="dias" value="MONDAY"> Lunes</label>
+                            <label><input type="checkbox" name="dias" value="TUESDAY"> Martes</label>
+                            <label><input type="checkbox" name="dias" value="WEDNESDAY"> Miércoles</label>
+                            <label><input type="checkbox" name="dias" value="THURSDAY"> Jueves</label>
+                            <label><input type="checkbox" name="dias" value="FRIDAY"> Viernes</label>
+                            <label><input type="checkbox" name="dias" value="SATURDAY"> Sábado</label>
+                            <label><input type="checkbox" name="dias" value="SUNDAY"> Domingo</label>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Franjas</legend>
+                            <label><input type="checkbox" name="franjas" value="MANANA"> Mañana</label>
+                            <label><input type="checkbox" name="franjas" value="TARDE"> Tarde</label>
+                        </fieldset>
+                        <button type="submit" class="principal">Apuntar</button>
+                    </form>
+                </section>
+            </div>
+
+            <div>
+                <section>
+                    <h2>Ofertas pendientes</h2>
+                    <ul id="ofertas"></ul>
+                </section>
+                <section>
+                    <h2>En espera</h2>
+                    <ul id="pacientes"></ul>
+                </section>
+            </div>
+        </div>
+    </main>
 
     <script src="app.js"></script>
 </body>
