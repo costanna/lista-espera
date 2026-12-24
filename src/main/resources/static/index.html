@@ -5,17 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Lista de espera</title>
     <link rel="icon" href="data:,">
-    <style>
-        body { font-family: sans-serif; max-width: 40rem; margin: 0 auto; padding: 1rem; }
-        li { margin-bottom: 0.5rem; }
-        button { margin-left: 0.5rem; }
-        fieldset { margin-bottom: 0.5rem; }
-        #tema { float: right; font-size: 1.5rem; cursor: pointer; }
-    </style>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-    <button type="button" id="tema"></button>
-    <h1>Lista de espera</h1>
+    <header>
+        <div>
+            <h1>Lista de espera</h1>
+            <p class="subtitulo">Agenda de la recepción de fisioterapia</p>
+        </div>
+        <button type="button" id="tema">
+            <svg class="luna" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+            </svg>
+            <svg class="sol" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+            </svg>
+        </button>
+    </header>
+    <p class="aviso">Esto es una demo pública: no escribas nombres ni teléfonos reales.</p>
     <p id="mensaje" role="alert"></p>
 
     <h2>Citas</h2>

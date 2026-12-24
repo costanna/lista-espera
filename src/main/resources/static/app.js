@@ -3,16 +3,13 @@ const formulario = document.querySelector('#formulario');
 
 const botonTema = document.querySelector('#tema');
 
-// color-scheme hace que el navegador pinte fondo, texto y controles en claro u oscuro
+// Los colores de cada tema están en estilos.css
 const ponerTema = (tema) => {
-    document.documentElement.style.colorScheme = tema;
-    let icono = '🌙';
+    document.documentElement.dataset.tema = tema;
     let etiqueta = 'Cambiar a modo oscuro';
     if (tema === 'dark') {
-        icono = '☀️';
         etiqueta = 'Cambiar a modo claro';
     }
-    botonTema.textContent = icono;
     botonTema.setAttribute('aria-label', etiqueta);
 };
 
@@ -38,6 +35,16 @@ botonTema.addEventListener('click', () => {
 const fecha = (texto) => {
     const opciones = { dateStyle: 'full', timeStyle: 'short' };
     return new Date(texto).toLocaleString('es-ES', opciones);
+};
+
+const dia = (texto) => {
+    const opciones = { weekday: 'long', day: 'numeric', month: 'long' };
+    return new Date(texto).toLocaleDateString('es-ES', opciones);
+};
+
+const hora = (texto) => {
+    const opciones = { hour: '2-digit', minute: '2-digit' };
+    return new Date(texto).toLocaleTimeString('es-ES', opciones);
 };
 
 const pedir = async (url, opciones) => {
@@ -76,6 +83,13 @@ const crearFila = (lista, texto) => {
     return fila;
 };
 
+const anadirTexto = (fila, clase, texto) => {
+    const trozo = document.createElement('span');
+    trozo.className = clase;
+    trozo.textContent = texto;
+    fila.appendChild(trozo);
+};
+
 const vaciar = (lista) => {
     document.querySelector(lista).textContent = '';
 };
@@ -87,20 +101,30 @@ const cargar = async () => {
         const pacientes = await pedir('/api/pacientes');
 
         vaciar('#huecos');
+        let diaAnterior = '';
         for (const hueco of huecos) {
+            const diaHueco = dia(hueco.inicio);
+            if (diaHueco !== diaAnterior) {
+                const cabecera = crearFila('#huecos', diaHueco);
+                cabecera.className = 'dia';
+                diaAnterior = diaHueco;
+            }
+
+            const fila = crearFila('#huecos', '');
+            anadirTexto(fila, 'hora', hora(hueco.inicio));
             if (hueco.paciente === null) {
-                crearFila('#huecos', fecha(hueco.inicio) + ': libre');
+                anadirTexto(fila, 'libre', 'Libre');
             } else {
-                const fila = crearFila('#huecos', fecha(hueco.inicio) + ': ' + hueco.paciente.nombre);
+                anadirTexto(fila, 'nombre', hueco.paciente.nombre);
                 fila.appendChild(crearBoton('Cancelar cita', '/api/huecos/' + hueco.id + '/cancelar'));
             }
         }
 
         vaciar('#ofertas');
         for (const oferta of ofertas) {
-            const texto = oferta.paciente.nombre + ', para el ' + fecha(oferta.hueco.inicio)
-                + '. Responder antes del ' + fecha(oferta.fechaLimite);
+            const texto = oferta.paciente.nombre + ', para el ' + fecha(oferta.hueco.inicio);
             const fila = crearFila('#ofertas', texto);
+            anadirTexto(fila, 'limite', 'Responder antes del ' + fecha(oferta.fechaLimite));
             fila.appendChild(crearBoton('Aceptar', '/api/ofertas/' + oferta.id + '/aceptar'));
             fila.appendChild(crearBoton('Rechazar', '/api/ofertas/' + oferta.id + '/rechazar'));
         }

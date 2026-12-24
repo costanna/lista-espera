@@ -1,0 +1,203 @@
+/* Agenda de papel: tinta azul sobre papel, y rojo solo para lo urgente */
+:root {
+    color-scheme: light;
+    --papel: #f4efe3;
+    --hoja: #fbf8f0;
+    --tinta: #1f2f4d;
+    --tenue: #66707f;
+    --raya: #c9c0aa;
+    --rojo: #a8321f;
+}
+
+:root[data-tema="dark"] {
+    color-scheme: dark;
+    --papel: #1a1d22;
+    --hoja: #22262d;
+    --tinta: #dfdacb;
+    --tenue: #9a9c9e;
+    --raya: #41454c;
+    --rojo: #e0806c;
+}
+
+body {
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+}
+
+h1, h2, .dia {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px double var(--tinta);
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+h2 {
+    margin: 2.5rem 0 0;
+    font-size: 1.25rem;
+    border-bottom: 1px solid var(--tinta);
+}
+
+.subtitulo {
+    margin: 0 0 0.75rem;
+    color: var(--tenue);
+    font-style: italic;
+}
+
+.aviso {
+    border-left: 4px solid var(--rojo);
+    padding-left: 0.75rem;
+    font-size: 0.9rem;
+}
+
+#mensaje {
+    color: var(--rojo);
+    font-weight: 600;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--raya);
+}
+
+li.dia {
+    align-items: flex-end;
+    font-style: italic;
+    color: var(--tenue);
+}
+
+li.dia::first-letter {
+    text-transform: uppercase;
+}
+
+/* La hora va en el margen, separada por la línea roja de los cuadernos */
+.hora {
+    width: 3.5rem;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    border-right: 2px solid var(--rojo);
+    font-variant-numeric: tabular-nums;
+}
+
+.libre {
+    color: var(--tenue);
+    font-style: italic;
+}
+
+li button {
+    margin-left: auto;
+}
+
+li button + button {
+    margin-left: 0;
+}
+
+#ofertas li {
+    position: relative;
+    background: var(--hoja);
+    border: 1px solid var(--raya);
+    box-shadow: 3px 3px 0 var(--raya);
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+/* La grapa de la nota */
+#ofertas li::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 1.5rem;
+    width: 2rem;
+    height: 5px;
+    background: var(--tenue);
+}
+
+button {
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--tinta);
+    background: transparent;
+    border: 1px solid var(--tinta);
+    padding: 0.2rem 0.75rem;
+    cursor: pointer;
+}
+
+button:hover {
+    color: var(--papel);
+    background: var(--tinta);
+}
+
+#tema {
+    border: none;
+    padding: 0.5rem;
+}
+
+#tema svg {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+#tema .sol, :root[data-tema="dark"] #tema .luna {
+    display: none;
+}
+
+:root[data-tema="dark"] #tema .sol {
+    display: block;
+}
+
+input {
+    font: inherit;
+    color: var(--tinta);
+    accent-color: var(--tinta);
+}
+
+input[name="nombre"], input[name="telefono"] {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--tinta);
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+fieldset label {
+    display: inline-block;
+    margin-right: 1rem;
+}
+
+.limite {
+    width: 100%;
+    color: var(--rojo);
+    font-weight: 600;
+}
